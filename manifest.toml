@@ -6,7 +6,7 @@ id = "ovumcy"
 name = "Ovumcy"
 description.en = "A menstrual cycle tracker you run yourself. Your data stays on your server."
 
-version = "2.2.1~ynh1"
+version = "2.3.0~ynh1"
 
 maintainers = ["Thovi98"]
 
@@ -54,8 +54,8 @@ ram.runtime = "120M"
     [resources.sources]
 
     [resources.sources.main]
-    url = "https://github.com/ovumcy/ovumcy-web/archive/refs/tags/v2.2.1.tar.gz"
-    sha256 = "c124ade58c57c8b38e68a726273cb528270e64632bda40973c273f85ff9f641e"
+    url = "https://github.com/ovumcy/ovumcy-web/archive/refs/tags/v2.3.0.tar.gz"
+    sha256 = "59f0e03d600a58e39d5bc1e6031236ed9b5780038bcc2aaa99b7e2d9c4421330"
 
     autoupdate.strategy = "latest_github_tag"
 
