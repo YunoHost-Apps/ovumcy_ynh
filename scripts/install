@@ -28,10 +28,8 @@ ynh_script_progression "Setting up source files..."
 
 ynh_setup_source --dest_dir="$install_dir"
 
-mkdir -p "$install_dir"/fence
-touch "$install_dir"/fence/calendar-feed-fence
+touch "$install_dir"/fence
 chown "$app":"$app" "$install_dir"
-chmod 750 "$install_dir"/fence
 
 #=================================================
 # APP INITIAL CONFIGURATION
