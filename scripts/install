@@ -28,6 +28,9 @@ ynh_script_progression "Setting up source files..."
 
 ynh_setup_source --dest_dir="$install_dir"
 
+#touch "$install_dir"/calendar-feed.fence
+#chown "$app":"$app" "$install_dir"
+
 #=================================================
 # APP INITIAL CONFIGURATION
 #=================================================
@@ -45,32 +48,6 @@ pushd "$install_dir"
 	ynh_hide_warnings ynh_exec_as_app env CYPRESS_INSTALL_BINARY=0 NODE_OPTIONS="--max-old-space-size=3000" npm run build
 	ynh_hide_warnings ynh_exec_as_app npm cache clean --force
 	ynh_hide_warnings ynh_exec_as_app npm prune --production
-
-#	export GOPATH="$install_dir/build/go"
-#	export GOCACHE="$install_dir/build/.cache"
-#	printf '%s\n' "$password" | ynh_hide_warnings ynh_exec_as_app go run ./cmd/ovumcy users create $admin_mail
-#    ynh_hide_warnings ynh_exec_as_app go run ./cmd/ovumcy users list
-
-popd
-
-
-#=================================================
-# CREATE USER
-#=================================================
- ynh_script_progression "Creating user..."
-
-pushd "$install_dir"
-
-set -a
-source $install_dir/.env
-
-export GOPATH="$install_dir/build/go"
-export GOCACHE="$install_dir/build/.cache"
-
-printf '%s\n' "$password" | ynh_hide_warnings go run ./cmd/ovumcy users create "$admin_mail"
-
-set +a
-
 popd
 
 #=================================================
@@ -87,6 +64,30 @@ yunohost service add "$app" --description="Ovumcy service" --log="/var/log/$app/
 ynh_config_add_logrotate
 
 #ynh_config_add_fail2ban --logpath="/var/log/nginx/${domain}-error.log" --failregex="Regex to match into the log for a failed login"
+
+
+#=================================================
+# CREATE USER
+#=================================================
+ ynh_script_progression "Creating user..."
+
+#Ovumcy must first be launched to seed the db, and we can create the admin user only after that
+ynh_systemctl --service="$app" --action="start" --wait_until="Ovumcy listening on" -t 180
+ynh_systemctl --service="$app" --action="stop"
+
+pushd "$install_dir"
+
+set -a
+source $install_dir/.env
+
+export GOPATH="$install_dir/build/go"
+export GOCACHE="$install_dir/build/.cache"
+
+printf '%s\n' "$password" | ynh_hide_warnings go run ./cmd/ovumcy users create "$admin_mail"
+
+set +a
+
+popd
 
 #=================================================
 # START SYSTEMD SERVICE
