@@ -59,10 +59,6 @@ ynh_config_add_logrotate
 #=================================================
  ynh_script_progression "Creating user..."
 
-#Ovumcy must first be launched to seed the db, and we can create the admin user only after that
-ynh_systemctl --service="$app" --action="start" --wait_until="Ovumcy listening on" -t 180
-ynh_systemctl --service="$app" --action="stop"
-
 pushd "$install_dir"
 
 set -a
