@@ -24,9 +24,9 @@ multi_instance = true
 ldap = false
 sso = false
 
-disk = "1500M"
-ram.build = "1000M"
-ram.runtime = "120M"
+disk = "200M"
+ram.build = "150M"
+ram.runtime = "100M"
 
 [install]
     [install.domain]
