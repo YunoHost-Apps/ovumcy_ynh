@@ -59,6 +59,9 @@ ynh_config_add_logrotate
 #=================================================
  ynh_script_progression "Creating user..."
 
+ynh_systemctl --service="$app" --action="start" --wait_until="Ovumcy listening on" -t 180
+ynh_systemctl --service="$app" --action="stop"
+
 pushd "$install_dir"
 
 set -a
