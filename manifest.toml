@@ -24,9 +24,9 @@ multi_instance = true
 ldap = false
 sso = false
 
-disk = "1500M"
-ram.build = "1000M"
-ram.runtime = "120M"
+disk = "200M"
+ram.build = "150M"
+ram.runtime = "100M"
 
 [install]
     [install.domain]
@@ -54,8 +54,8 @@ ram.runtime = "120M"
     [resources.sources]
 
     [resources.sources.main]
-    url = "https://github.com/ovumcy/ovumcy-web/archive/refs/tags/v2.4.1.tar.gz"
-    sha256 = "eded8fac51735665034a43bff56b821fa986fcc0a0b9c428740547a971ba6c83"
+    url = "https://github.com/Thovi98/ovumcy-web/releases/download/dev-79dbd66/ovumcy-dev-79dbd66-amd64.tar.gz"
+    sha256 = "cec9af09f0c897f84afc2fbbebaadd80f86309bad33af1c5ad69d31b86c9cd56"
 
     autoupdate.strategy = "latest_github_tag"
 
@@ -75,9 +75,3 @@ ram.runtime = "120M"
 
     [resources.database]
     type = "postgresql"
-
-    [resources.nodejs]
-    version = "24"
-
-    [resources.go]
-    version = "1.26.4"
