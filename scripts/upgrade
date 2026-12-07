@@ -27,7 +27,7 @@ admin_mail=$(ynh_user_get_info --username=$admin --key=mail)
 #=================================================
 ynh_script_progression "Upgrading source files..."
 
-ynh_setup_source --dest_dir="$install_dir" --full_replace 
+ynh_setup_source --dest_dir="$install_dir" --full_replace --keep="calendar-feed.fence"
 
 touch "$install_dir"/calendar-feed.fence
 chown "$app":"$app" "$install_dir"
