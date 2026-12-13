@@ -13,7 +13,6 @@ ynh_script_progression "Stopping $app's systemd service..."
 
 ynh_systemctl --service="$app" --action="stop"
 
-
 #=================================================
 # LOAD SETTINGS
 #=================================================
@@ -28,7 +27,7 @@ admin_mail=$(ynh_user_get_info --username=$admin --key=mail)
 #=================================================
 ynh_script_progression "Upgrading source files..."
 
-ynh_setup_source --dest_dir="$install_dir" --full_replace 
+ynh_setup_source --dest_dir="$install_dir" --full_replace --keep="calendar-feed.fence"
 
 touch "$install_dir"/calendar-feed.fence
 chown "$app":"$app" "$install_dir"
@@ -39,18 +38,6 @@ chown "$app":"$app" "$install_dir"
 ynh_script_progression "Updating $app's configuration files..."
 
 ynh_config_add --template=".env" --destination="$install_dir/.env"
-
-#=================================================
-# BUILDING SOURCES AND SETTING UP THE SERVER
-#=================================================
-ynh_script_progression "Installing dependencies..."
-
-pushd "$install_dir"
-	ynh_hide_warnings ynh_exec_as_app env CYPRESS_INSTALL_BINARY=0 NODE_OPTIONS="--max-old-space-size=3000" npm ci
-	ynh_hide_warnings ynh_exec_as_app env CYPRESS_INSTALL_BINARY=0 NODE_OPTIONS="--max-old-space-size=3000" npm run build
-	ynh_hide_warnings ynh_exec_as_app npm cache clean --force
-	ynh_hide_warnings ynh_exec_as_app npm prune --production
-popd
 
 #=================================================
 # REAPPLY SYSTEM CONFIGURATION
