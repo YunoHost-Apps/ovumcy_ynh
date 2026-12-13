@@ -6,7 +6,7 @@ id = "ovumcy"
 name = "Ovumcy"
 description.en = "A menstrual cycle tracker you run yourself. Your data stays on your server."
 
-version = "2.4.1~ynh1"
+version = "2.5.0~ynh1"
 
 maintainers = ["Thovi98"]
 
@@ -18,15 +18,15 @@ code = "https://github.com/ovumcy/ovumcy-web"
 [integration]
 yunohost = ">= 12.1.40"
 helpers_version = "2.1"
-architectures = "all"
+architectures = ["amd64", "arm64"]
 multi_instance = true
 
 ldap = false
 sso = false
 
-disk = "1500M"
-ram.build = "1000M"
-ram.runtime = "120M"
+disk = "200M"
+ram.build = "150M"
+ram.runtime = "100M"
 
 [install]
     [install.domain]
@@ -54,10 +54,15 @@ ram.runtime = "120M"
     [resources.sources]
 
     [resources.sources.main]
-    url = "https://github.com/ovumcy/ovumcy-web/archive/refs/tags/v2.4.1.tar.gz"
-    sha256 = "eded8fac51735665034a43bff56b821fa986fcc0a0b9c428740547a971ba6c83"
+    amd64.url = "https://github.com/ovumcy/ovumcy-web/releases/download/v2.5.0/ovumcy_v2.5.0_linux_amd64.tar.gz"
+    amd64.sha256 = "7fc1abaae357824aca2328b02fd7d0cb9352a7eb4f04136a06aabda9ed2d510c"
 
-    autoupdate.strategy = "latest_github_tag"
+    arm64.url = "https://github.com/ovumcy/ovumcy-web/releases/download/v2.5.0/ovumcy_v2.5.0_linux_arm64.tar.gz"
+    arm64.sha256 = "8bcf1c547cc18c670d596ff4cdd25a1688bd7988cbd904de0f3b32a586d76e6f"
+
+    autoupdate.strategy = "latest_github_release"
+    autoupdate.asset.amd64 = ".*linux_amd64.tar.gz"
+    autoupdate.asset.arm64 = ".*linux_arm64.tar.gz"
 
     [resources.system_user]
 
@@ -75,9 +80,3 @@ ram.runtime = "120M"
 
     [resources.database]
     type = "postgresql"
-
-    [resources.nodejs]
-    version = "24"
-
-    [resources.go]
-    version = "1.26.4"
