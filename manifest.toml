@@ -6,7 +6,7 @@ id = "ovumcy"
 name = "Ovumcy"
 description.en = "A menstrual cycle tracker you run yourself. Your data stays on your server."
 
-version = "3.0.1~ynh1"
+version = "3.1.0~ynh1"
 
 maintainers = ["Thovi98"]
 
@@ -54,11 +54,11 @@ ram.runtime = "100M"
     [resources.sources]
 
     [resources.sources.main]
-    amd64.url = "https://github.com/ovumcy/ovumcy-web/releases/download/v3.0.1/ovumcy_v3.0.1_linux_amd64.tar.gz"
-    amd64.sha256 = "85b5d33dc070104207ebc814f7be2bde0aa42f667da8b4f7cbe75f9046d6e07d"
+    amd64.url = "https://github.com/ovumcy/ovumcy-web/releases/download/v3.1.0/ovumcy_v3.1.0_linux_amd64.tar.gz"
+    amd64.sha256 = "0f52f5a9dcd4169907916d9784349a2f5b8b2adbe0f89374750b92ec53a88bc6"
 
-    arm64.url = "https://github.com/ovumcy/ovumcy-web/releases/download/v3.0.1/ovumcy_v3.0.1_linux_arm64.tar.gz"
-    arm64.sha256 = "c24bdb7ce4ae038b4bf1dbe9fe9f0e6eea7ecc1c3f1dc6381782a3dcca45607c"
+    arm64.url = "https://github.com/ovumcy/ovumcy-web/releases/download/v3.1.0/ovumcy_v3.1.0_linux_arm64.tar.gz"
+    arm64.sha256 = "09f996b2936b05bcf8133e76207497bfeda91ff85f917af1b9391b0554f71a3b"
 
     autoupdate.strategy = "latest_github_release"
     autoupdate.asset.amd64 = ".*linux_amd64.tar.gz"
