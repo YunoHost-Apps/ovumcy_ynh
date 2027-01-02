@@ -1,6 +1,7 @@
 [Unit]
 Description=Ovumcy service
 After=network.target
+After=postgresql.service
 
 [Service]
 Type=simple
